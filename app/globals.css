@@ -1,8 +1,23 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+html, body {
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Keep small text readable (optional but recommended) */
+p, li {
+  letter-spacing: 0.015em;
+}
+
+:root{
+  --mrl-bg: #070707;
+  --mrl-panel: #0f0f10;
+  --mrl-border: rgba(255,255,255,.08);
+  --mrl-text: rgba(255,255,255,.92);
+  --mrl-muted: rgba(255,255,255,.62);
+  --mrl-gold: #D4AF37;
+  --mrl-goldSoft: #F5D97A;
 }
 
 @theme inline {
@@ -10,6 +25,30 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+}
+
+@keyframes mrl-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.mrl-marquee {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem; /* matches the .gap-6 used in markup */
+  animation: mrl-marquee 80s linear infinite;
+  will-change: transform;
+  white-space: nowrap;
+}
+
+.mrl-marquee > * {
+  flex: 0 0 auto; /* prevent items from shrinking/growing */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mrl-marquee {
+    animation: none;
+  }
 }
 
 @media (prefers-color-scheme: dark) {
